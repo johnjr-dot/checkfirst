@@ -3,6 +3,7 @@
 // Have a fluent Swahili speaker read this before you share the site widely.
 const SW = {
   title: 'Kagua Kabla Ya Kusambaza – Tambua habari za uongo, video bandia na utapeli',
+  j1: 'Kagua ujumbe', j2: 'Jaribio', j3: 'Habari', j4: 'Makala', j5: 'Pata msaada',
   nav_cta: 'Kagua habari',
   h1: 'Umepata ujumbe au video inayokutia shaka? Ikague kabla ya kuisambaza.',
   hero_p: 'Habari za uongo, video zilizotengenezwa na AI na jumbe za matapeli huwadanganya hata watu werevu kila siku. Jifunze ukaguzi wa haraka unaozibaini. Ni bure na huchukua dakika 3.',
@@ -42,7 +43,7 @@ const SW = {
   t3: 'Wakaguzi wa ukweli wa madai nchini Kenya, Tanzania na Uganda.',
   t4: 'Shirika huru la kukagua ukweli kwa Afrika.',
   about_h2: 'Kuhusu tovuti hii',
-  about_p1: 'CheckFirst ni mradi wa kujifunza wa bure uliotengenezwa na [Okelo John Ouma].[checkfirst inakusaidia] kujifunza zaidi kuhusu matapeli na hutoa taarifa kuhusu uelewa wa mtandao, ili kuonyesha kile kilicho cha kweli na cha uongo mtandaoni]',
+  about_p1: 'CheckFirst ni mradi wa bure wa kujifunza uliotengenezwa na Okelo John Ouma. Unakusaidia kujifunza kuhusu utapeli na uelewa wa mtandao, ili utambue kilicho cha kweli na cha uongo mtandaoni.',
   about_p2: 'Haichukui nafasi ya ushauri wa benki yako, polisi au mtaalamu unayemwamini. Ukidhani umetapeliwa, wasiliana na benki yako au mtoa huduma wako wa pesa za simu mara moja.',
     news_h2: 'Habari za utapeli',
   news_lead: 'Muhtasari mfupi wa tahadhari za utapeli kutoka vyanzo rasmi na vya kuaminika. Fungua habari asili kusoma habari kamili.',
@@ -103,6 +104,7 @@ function setLang(l) {
   document.getElementById('copied').textContent = '';
   if (typeof refreshQuizzes === 'function') refreshQuizzes();
   if (typeof refreshNews === 'function') refreshNews();
+  if (typeof refreshChecker === 'function') refreshChecker();
   if (typeof refreshArticles === 'function') refreshArticles();
   try { localStorage.setItem('lang', l); } catch (e) {}
 }

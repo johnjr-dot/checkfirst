@@ -20,6 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <nav class="top">
     <a class="logo" href="#top">Check<span>First</span></a>
     <div class="right">
@@ -29,6 +30,8 @@
       <a class="btn small" href="#checklist" data-i18n="nav_cta">Check a story</a>
     </div>
   </nav>
+
+  <div class="jump"><a href="#check" data-i18n="j1">Check a message</a><a href="#quiz" data-i18n="j2">Quiz</a><a href="#news" data-i18n="j3">News</a><a href="#articles" data-i18n="j4">Articles</a><a href="#help" data-i18n="j5">Get help</a></div>
 
   <header id="top" class="hero">
     <div class="hero-text">
@@ -50,7 +53,8 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
+    <section id="check"><h2 id="ck-h"></h2><p class="lead" id="ck-lead"></p><div class="card"><label for="msgin" id="ck-label"></label><textarea id="msgin" rows="4"></textarea><button class="btn" type="button" id="ck-btn"></button><div id="msgout" aria-live="polite"></div></div></section>
     <section id="checklist">
       <div class="print-head print-only">
   <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="24" fill="#0e7c86" stroke="#ffd23f" stroke-width="9"/><line x1="62" y1="62" x2="88" y2="88" stroke="#ffd23f" stroke-width="11" stroke-linecap="round"/></svg>
@@ -136,9 +140,11 @@
       </ul>
     </section>
 
+    <section id="help"><h2 id="help-h"></h2><div class="card"><ol id="help-list"></ol></div></section>
+
     <section id="about">
       <h2 data-i18n="about_h2">About this site</h2>
-      <p data-i18n="about_p1">CheckFirst is a free learning project made by [Okelo John Ouma]. [checkfirst helps you learn more about scams and gives information about online literacy, to depict on what is true and false online]</p>
+      <p data-i18n="about_p1">CheckFirst is a free learning project made by Okelo John Ouma. It helps you learn about scams and online literacy, so you can tell what is true and what is false online.</p>
       <p data-i18n="about_p2">It does not replace advice from your bank, the police or a trusted professional. If you think you have been scammed, contact your bank or mobile money provider straight away.</p>
       <p data-i18n="privacy">Privacy: this site uses no cookies. It counts visits with a privacy-friendly tool (GoatCounter). If you send us an article, we receive the name and email you give and use them only to contact you about it. We publish only the name you choose. Your language and colour choices are saved only on your own device.</p>
       <p data-i18n="contact">Questions, corrections or removal requests: <a href="mailto:checkfirst23@gmail.com">checkfirst23@gmail.com</a></p>
@@ -163,6 +169,7 @@
   <script src="script.js" defer></script>
   <script src="lang.js" defer></script>
   <script src="news.js" defer></script>
+  <script src="checker.js" defer></script>
   <script src="config.js" defer></script>
   <script src="articles.js" defer></script>
   <script data-goatcounter="https://checkfirstgoatcountercom.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
