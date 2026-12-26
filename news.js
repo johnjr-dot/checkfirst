@@ -72,7 +72,7 @@
       c.appendChild(el('h3', null, (sw && s.title_sw) || s.title));
       const sum = (sw && s.summary_sw) || s.summary;
       if (sum) c.appendChild(el('p', null, sum));
-      if (safe(s.url)) c.appendChild(link(t('read'), s.url));
+      if (safe(s.url)) c.append(link(t('read'), s.url), shareRow(s.url, (sw && s.title_sw) || s.title));
       list.appendChild(c);
     });
 

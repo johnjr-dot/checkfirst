@@ -80,30 +80,6 @@ if (typeof module !== 'undefined') module.exports = { artSlug, artHost, artFromR
     slugs.set(a, id);
     return id;
   }
-  function shareBar(a, title) {
-    const url = location.origin + location.pathname + '#' + idFor(a);
-    const u = encodeURIComponent(url), tt = encodeURIComponent(title);
-    const bar = el('div', 'sharebar');
-    if (navigator.share) {
-      const b = el('button', null, t('share')); b.type = 'button';
-      b.onclick = () => navigator.share({ title: title, text: title, url: url }).catch(() => {});
-      bar.appendChild(b);
-    }
-    [['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(title + ' ' + url)],
-     ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
-     ['X', 'https://twitter.com/intent/tweet?text=' + tt + '&url=' + u],
-     ['Telegram', 'https://t.me/share/url?url=' + u + '&text=' + tt],
-     ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u],
-     ['Email', 'mailto:?subject=' + tt + '&body=' + u]
-    ].forEach(x => { const a2 = ext(x[0], x[1]); if (x[0] === 'Email') { a2.removeAttribute('target'); } bar.appendChild(a2); });
-    const cp = el('button', null, t('copyLink')); cp.type = 'button';
-    cp.onclick = async () => {
-      try { await navigator.clipboard.writeText(url); cp.textContent = t('copied'); }
-      catch (e) { window.prompt(t('copyFail'), url); }
-    };
-    bar.appendChild(cp);
-    return bar;
-  }
   function openFromHash(scroll) {
     const h = location.hash;
     if (!/^#a-[a-z0-9-]+$/.test(h)) return;
@@ -150,7 +126,7 @@ if (typeof module !== 'undefined') module.exports = { artSlug, artHost, artFromR
         p.appendChild(ext(artHost(a.link), a.link));
         body.appendChild(p);
       }
-      body.appendChild(shareBar(a, (sw && a.title_sw) || a.title));
+      body.appendChild(shareRow(location.origin + location.pathname + '#' + idFor(a), (sw && a.title_sw) || a.title));
       d.appendChild(body);
       c.appendChild(d);
       list.appendChild(c);

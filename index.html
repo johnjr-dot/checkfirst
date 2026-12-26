@@ -6,6 +6,8 @@
   <title>Check Before You Share – Spot fake news, deepfakes and scams</title>
   <meta name="description" content="Free tools to check news, spot AI-made media and avoid scams before you share.">
   <script>try{var t=localStorage.getItem('theme');if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="style.css">
   <meta name="theme-color" content="#10303a">
   <link rel="manifest" href="manifest.json">
@@ -31,7 +33,9 @@
     </div>
   </nav>
 
-  <div class="jump"><a href="#check" data-i18n="j1">Check a message</a><a href="#quiz" data-i18n="j2">Quiz</a><a href="#news" data-i18n="j3">News</a><a href="#articles" data-i18n="j4">Articles</a><a href="#help" data-i18n="j5">Get help</a></div>
+  
+
+  <div class="tabs" role="navigation" aria-label="Sections"><a href="#check"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span data-i18n="tab1">Check</span></a><a href="#learn"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n="tab2">Learn</span></a><a href="#news"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span data-i18n="tab3">News</span></a><a href="#articles"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span data-i18n="tab4">Articles</span></a><a href="#help"><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span data-i18n="tab5">Help</span></a></div>
 
   <header id="top" class="hero">
     <div class="hero-text">
@@ -143,6 +147,7 @@
     <section id="help"><h2 id="help-h"></h2><div class="card"><ol id="help-list"></ol></div></section>
 
     <section id="about">
+      <h2 id="share-h"></h2><div id="sharesite"></div>
       <h2 data-i18n="about_h2">About this site</h2>
       <p data-i18n="about_p1">CheckFirst is a free learning project made by Okelo John Ouma. It helps you learn about scams and online literacy, so you can tell what is true and what is false online.</p>
       <p data-i18n="about_p2">It does not replace advice from your bank, the police or a trusted professional. If you think you have been scammed, contact your bank or mobile money provider straight away.</p>
@@ -168,6 +173,7 @@
   </footer>
   <script src="script.js" defer></script>
   <script src="lang.js" defer></script>
+  <script src="nav.js" defer></script>
   <script src="news.js" defer></script>
   <script src="checker.js" defer></script>
   <script src="config.js" defer></script>

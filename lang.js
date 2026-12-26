@@ -4,6 +4,7 @@
 const SW = {
   title: 'Kagua Kabla Ya Kusambaza – Tambua habari za uongo, video bandia na utapeli',
   j1: 'Kagua ujumbe', j2: 'Jaribio', j3: 'Habari', j4: 'Makala', j5: 'Pata msaada',
+  tab1: 'Kagua', tab2: 'Jifunze', tab3: 'Habari', tab4: 'Makala', tab5: 'Msaada',
   nav_cta: 'Kagua habari',
   h1: 'Umepata ujumbe au video inayokutia shaka? Ikague kabla ya kuisambaza.',
   hero_p: 'Habari za uongo, video zilizotengenezwa na AI na jumbe za matapeli huwadanganya hata watu werevu kila siku. Jifunze ukaguzi wa haraka unaozibaini. Ni bure na huchukua dakika 3.',
@@ -104,6 +105,7 @@ function setLang(l) {
   document.getElementById('copied').textContent = '';
   if (typeof refreshQuizzes === 'function') refreshQuizzes();
   if (typeof refreshNews === 'function') refreshNews();
+  if (typeof refreshShare === 'function') refreshShare();
   if (typeof refreshChecker === 'function') refreshChecker();
   if (typeof refreshArticles === 'function') refreshArticles();
   try { localStorage.setItem('lang', l); } catch (e) {}
