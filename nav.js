@@ -25,7 +25,7 @@ window.shareRow = function (url, title) {
   return bar;
 };
 (function () {
-  const VIEWS = { check: ['top', 'check', 'checklist'], learn: ['spot', 'quiz', 'signs', 'tools'], news: ['news'], articles: ['articles'], help: ['help', 'about'] };
+  const VIEWS = { check: ['top', 'check', 'watch', 'checklist'], learn: ['spot', 'quiz', 'who', 'signs', 'tools'], news: ['news'], articles: ['articles'], help: ['help', 'about'] };
   function go() {
     const id = location.hash.slice(1);
     const view = id.startsWith('a-') ? 'articles' : Object.keys(VIEWS).find(v => v === id || VIEWS[v].includes(id)) || 'check';

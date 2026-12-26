@@ -1,7 +1,7 @@
 // CheckFirst service worker: always tries the network first, so visitors get the newest
 // version of the site. If they are offline, it falls back to the last copy it saved.
-const CACHE = 'checkfirst-v3';
-const FILES = ['./', 'index.html', 'style.css', 'script.js', 'lang.js', 'checker.js', 'nav.js', 'news.js', 'articles.js', 'og-image.png'];
+const CACHE = 'checkfirst-v4';
+const FILES = ['./', 'index.html', 'style.css', 'script.js', 'lang.js', 'checker.js', 'nav.js', 'home.js', 'news.js', 'articles.js', 'og-image.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))));

@@ -25,12 +25,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <nav class="top">
     <a class="logo" href="#top">Check<span>First</span></a>
-    <div class="right">
-      <button id="themebtn" class="lang" type="button" aria-label="Switch to dark mode">☾</button>
-      <button id="sizebtn" class="lang" type="button" aria-pressed="false" aria-label="Larger text">A+</button>
-      <button id="langbtn" class="lang" type="button">Kiswahili</button>
-      <a class="btn small" href="#checklist" data-i18n="nav_cta">Check a story</a>
-    </div>
+    <div class="right"><details id="settings"><summary><i class="fa-solid fa-gear" aria-hidden="true"></i> <span data-i18n="set">Settings</span></summary><div class="panel"><button id="langbtn" class="lang" type="button">Kiswahili</button><button id="sizebtn" class="lang" type="button" aria-pressed="false" data-i18n="big">Larger text</button><button id="themebtn" class="lang" type="button">Dark mode</button><button id="readbtn" class="lang" type="button">Read aloud</button></div></details></div>
   </nav>
 
   
@@ -41,10 +36,7 @@
     <div class="hero-text">
       <h1 data-i18n="h1">Got a message or video that feels off? Check it before you share it.</h1>
       <p data-i18n="hero_p">Fake news, AI-made videos and scam messages fool smart people every day. Learn the quick checks that catch them. It's free and takes 3 minutes.</p>
-      <div class="actions">
-        <a class="btn" href="#checklist" data-i18n="btn_get">Get the 3-step check</a>
-        <a class="btn ghost" href="#quiz" data-i18n="btn_test">Test your eye</a>
-      </div>
+      <div class="choose"><a href="#check"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i><span data-i18n="c1">I got a suspicious message</span></a><a href="#learn"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span data-i18n="c2">I want to learn</span></a><a href="#help"><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span data-i18n="c3">I’ve been scammed</span></a></div>
     </div>
     <div class="post" aria-hidden="true">
       <div class="scan"></div>
@@ -59,6 +51,7 @@
 
   <main id="main">
     <section id="check"><h2 id="ck-h"></h2><p class="lead" id="ck-lead"></p><div class="card"><label for="msgin" id="ck-label"></label><textarea id="msgin" rows="4"></textarea><button class="btn" type="button" id="ck-btn"></button><div id="msgout" aria-live="polite"></div></div></section>
+    <section id="watch"><div class="card"><h2 id="watch-h"></h2><p id="watch-p"></p><div id="watch-share"></div></div></section>
     <section id="checklist">
       <div class="print-head print-only">
   <svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="24" fill="#0e7c86" stroke="#ffd23f" stroke-width="9"/><line x1="62" y1="62" x2="88" y2="88" stroke="#ffd23f" stroke-width="11" stroke-linecap="round"/></svg>
@@ -93,6 +86,7 @@
       <div class="card" id="quizbox"></div>
     </section>
 
+    <section id="who"><h2 id="who-h"></h2><div id="who-list"></div></section>
     <section id="signs">
       <h2 data-i18n="signs_h2">Warning signs to know</h2>
       <div class="grid">
@@ -151,7 +145,7 @@
       <h2 data-i18n="about_h2">About this site</h2>
       <p data-i18n="about_p1">CheckFirst is a free learning project made by Okelo John Ouma. It helps you learn about scams and online literacy, so you can tell what is true and what is false online.</p>
       <p data-i18n="about_p2">It does not replace advice from your bank, the police or a trusted professional. If you think you have been scammed, contact your bank or mobile money provider straight away.</p>
-      <p data-i18n="privacy">Privacy: this site uses no cookies. It counts visits with a privacy-friendly tool (GoatCounter). If you send us an article, we receive the name and email you give and use them only to contact you about it. We publish only the name you choose. Your language and colour choices are saved only on your own device.</p>
+      <p data-i18n="privacy">Privacy: this site uses no cookies. It counts visits with a privacy-friendly tool (GoatCounter). If you send us an article, we receive the name and email you give and use them only to contact you about it. We publish only the name you choose. Your language and colour choices are saved only on your own device. Fonts and icons load from Google Fonts and cdnjs, which receive your IP address.</p>
       <p data-i18n="contact">Questions, corrections or removal requests: <a href="mailto:checkfirst23@gmail.com">checkfirst23@gmail.com</a></p>
 <details class="sources">
   <summary data-i18n="terms_h">Terms for contributors</summary>
@@ -175,6 +169,7 @@
   <script src="lang.js" defer></script>
   <script src="nav.js" defer></script>
   <script src="news.js" defer></script>
+  <script src="home.js" defer></script>
   <script src="checker.js" defer></script>
   <script src="config.js" defer></script>
   <script src="articles.js" defer></script>

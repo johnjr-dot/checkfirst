@@ -5,6 +5,7 @@ const SW = {
   title: 'Kagua Kabla Ya Kusambaza – Tambua habari za uongo, video bandia na utapeli',
   j1: 'Kagua ujumbe', j2: 'Jaribio', j3: 'Habari', j4: 'Makala', j5: 'Pata msaada',
   tab1: 'Kagua', tab2: 'Jifunze', tab3: 'Habari', tab4: 'Makala', tab5: 'Msaada',
+  set: 'Mipangilio', big: 'Maandishi makubwa', c1: 'Nimepata ujumbe unaotia shaka', c2: 'Nataka kujifunza', c3: 'Nimetapeliwa',
   nav_cta: 'Kagua habari',
   h1: 'Umepata ujumbe au video inayokutia shaka? Ikague kabla ya kuisambaza.',
   hero_p: 'Habari za uongo, video zilizotengenezwa na AI na jumbe za matapeli huwadanganya hata watu werevu kila siku. Jifunze ukaguzi wa haraka unaozibaini. Ni bure na huchukua dakika 3.',
@@ -54,7 +55,7 @@ const SW = {
   write_btn: 'Andika kwetu',
   guide_h: 'Miongozo ya uandishi',
   guide_body: '<ul><li>Maneno 300 hadi 800, kwa Kiingereza au Kiswahili.</li><li>Andika kuhusu utapeli, ulaghai na usalama mtandaoni. Shiriki ulichojifunza na jinsi ya kuwalinda wengine.</li><li>Usiwataje watu binafsi au biashara ndogo kuwa matapeli. Eleza kilichotokea bila kumtambulisha mtu.</li><li>Tuambie ukweli wako umetoka wapi. Tunaweza kuomba vyanzo.</li><li>Hakuna namba za simu, viungo au maelezo ya malipo kwenye maandishi yako. Mhariri huweka viungo rasmi.</li><li>Kazi yako mwenyewe pekee. Usinakili kutoka tovuti nyingine.</li><li>Hakuna ushauri wa kiafya wala wa uwekezaji.</li><li>Tunasoma kila makala lakini hatuwezi kuchapisha zote. Tunaweza kuihariri kwa urefu na uwazi.</li><li>Jina lako litaonekana kama ulivyoliandika kwenye fomu. Barua pepe yako hubaki siri.</li></ul>',
-    privacy: 'Faragha: tovuti hii haitumii vidakuzi. Inahesabu wageni kwa zana rafiki kwa faragha (GoatCounter). Ukituma makala, tunapokea jina na barua pepe unazotoa na tunazitumia tu kuwasiliana nawe kuhusu makala hiyo. Tunachapisha jina ulilochagua pekee. Chaguo lako la lugha na rangi huhifadhiwa kwenye kifaa chako pekee.',
+    privacy: 'Faragha: tovuti hii haitumii vidakuzi. Inahesabu wageni kwa zana rafiki kwa faragha (GoatCounter). Ukituma makala, tunapokea jina na barua pepe unazotoa na tunazitumia tu kuwasiliana nawe kuhusu makala hiyo. Tunachapisha jina ulilochagua pekee. Chaguo lako la lugha na rangi huhifadhiwa kwenye kifaa chako pekee. Fonti na aikoni hupakiwa kutoka Google Fonts na cdnjs, ambazo hupokea anwani yako ya IP.',
       contact: 'Maswali, masahihisho au maombi ya kuondoa makala: <a href="mailto:checkfirst23@gmail.com">checkfirst23@gmail.com</a>',
   terms_h: 'Masharti kwa waandishi',
   terms_body: '<ul><li>Unabaki na hakimiliki ya makala yako. Kwa kuituma, unaipa CheckFirst ruhusa ya kuichapisha kwenye tovuti hii, kuihariri kwa urefu, uwazi na usahihi, kuitafsiri, na kuiondoa wakati wowote.</li><li>Unahakikisha ni kazi yako mwenyewe, ni ya kweli kadiri unavyojua, na haimchafui mtu yeyote wala kukiuka haki za mtu.</li><li>Tunaweza kukataa au kuondoa makala yoyote bila kutoa sababu. Hatulazimiki kuchapisha.</li><li>Makala hayalipiwi.</li><li>Kuondolewa kwa makala yako, tuandikie kwa barua pepe iliyo hapo juu na tutaiondoa haraka.</li><li>Kila kitu kwenye tovuti hii ni kwa ajili ya kujifunza tu. Si ushauri wa kisheria, wa kifedha wala wa kitaalamu. Ukitapeliwa, wasiliana na benki yako, mtoa huduma wako wa pesa za simu na polisi.</li></ul>',
@@ -96,7 +97,6 @@ function setLang(l) {
   });
   document.documentElement.lang = l;
     updateThemeBtn();
-    document.getElementById('sizebtn').setAttribute('aria-label', l === 'sw' ? 'Maandishi makubwa' : 'Larger text');
   document.title = l === 'sw' ? SW.title : titleEn;
   document.getElementById('langbtn').textContent = l === 'sw' ? 'English' : 'Kiswahili';
   const link = location.href.split('#')[0];
@@ -105,6 +105,7 @@ function setLang(l) {
   document.getElementById('copied').textContent = '';
   if (typeof refreshQuizzes === 'function') refreshQuizzes();
   if (typeof refreshNews === 'function') refreshNews();
+  if (typeof refreshHome === 'function') refreshHome();
   if (typeof refreshShare === 'function') refreshShare();
   if (typeof refreshChecker === 'function') refreshChecker();
   if (typeof refreshArticles === 'function') refreshArticles();
@@ -139,10 +140,7 @@ function updateThemeBtn() {
   if (!b) return;
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
   const sw = lang === 'sw';
-  b.textContent = dark ? '☀' : '☾';
-  b.setAttribute('aria-label', dark
-    ? (sw ? 'Badilisha kuwa hali ya mwanga' : 'Switch to light mode')
-    : (sw ? 'Badilisha kuwa hali ya giza' : 'Switch to dark mode'));
+  b.textContent = dark ? (sw ? 'Hali ya mwanga' : 'Light mode') : (sw ? 'Hali ya giza' : 'Dark mode');
 }
 function setTheme(t) {
   if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');

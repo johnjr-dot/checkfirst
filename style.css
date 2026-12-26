@@ -232,3 +232,14 @@ body{padding-bottom:84px}
 .sh.wa i{background:#128c4a}.sh.tg i{background:#1c7fb8}.sh.fb i{background:#1565d8}.sh.xx i{background:#000}.sh.li i{background:#0a66c2}.sh.em i{background:#b4431f}
 @media(prefers-reduced-motion:reduce){.sh i{transition:none}}
 @media print{.tabs,#sharesite,#share-h{display:none!important}#checklist.off{display:block!important}body{padding:0}}
+
+/* ---- Start choices + settings ---- */
+.choose{display:grid;gap:12px;margin-top:20px}
+.choose a{display:flex;align-items:center;gap:16px;padding:18px;border-radius:14px;background:var(--card);border:2px solid var(--line);color:var(--text);text-decoration:none;font-weight:700}
+.choose a:hover{border-color:var(--lens)}
+.choose i{font-size:1.5rem;width:32px;text-align:center;color:var(--link)}
+#settings{position:relative}
+#settings summary{list-style:none;cursor:pointer;color:#fff;font-weight:700;border:2px solid #fff;border-radius:12px;padding:8px 14px}
+#settings .panel{position:absolute;right:0;top:calc(100% + 8px);width:230px;display:grid;gap:8px;padding:12px;background:var(--ink);border-radius:14px;z-index:20}
+#settings .panel button{font-size:1rem;min-height:48px;width:100%}
+@media print{#watch,#who{display:none!important}}
